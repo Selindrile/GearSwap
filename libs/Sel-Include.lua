@@ -107,6 +107,7 @@ function init_include()
 	state.CombatWeapon			= M{['description'] = 'Combat Weapon', ['string']=''}
 	state.CraftQuality			= M{['description'] = 'Crafting Quality', 'Normal','HQ','NQ'}
 	state.CraftingMode			= M{['description'] = 'Crafting Mode', 'None','Alchemy','Bonecraft','Clothcraft','Cooking','Fishing','Gathering','Goldsmithing','Leathercraft','Smithing','Synergy','Woodworking'}
+	state.SubCraft				= M{['description'] = 'Subcraft', 'None','Alchemy','Bonecraft','Clothcraft','Cooking','Goldsmithing','Leathercraft','Smithing','Woodworking'}
 	state.DefenseMode			= M{['description'] = 'Defense Mode', 'None','Physical','Magical','Resist'}
 	state.ElementalMode			= M{['description'] = 'Elemental Mode', 'Fire','Ice','Wind','Earth','Lightning','Water','Light','Dark'}
 	state.ExtraDefenseMode		= M{['description'] = 'Extra Defense Mode', 'None'}
@@ -822,7 +823,7 @@ function handle_actions(spell, action)
 	equip(internal_disable)
 	
 	if action == 'precast' or action == 'midcast' then
-		if (spell.name == 'Holy Water' or spell.name == 'Hallowed Water') and sets[action].Item[spell.name] then
+		if (spell.english == 'Holy Water' or spell.english == 'Hallowed Water') and sets[action].Item[spell.name] then
 			equip(sets[action].Item[spell.name])
 		end
 		check_rare_ammo(spell, spellMap, eventArgs)
@@ -983,7 +984,7 @@ function default_filtered_action(spell, eventArgs)
 end
 
 function extra_default_filtered_action(spell, eventArgs)
-	if spell.action_type == 'Magic' and not silent_can_cast(spell.name) and stepdown(spell, eventArgs) then
+	if spell.action_type == 'Magic' and not silent_can_cast(spell.english) and stepdown(spell, eventArgs) then
 	elseif not can_use(spell) then
 	end
 end
@@ -2463,7 +2464,7 @@ function state_change(stateField, newValue, oldValue)
 		if newValue == 'false' and data.equipment.cprings:contains(player.equipment.left_ring) then
 			internal_enable_set("UseItem")
 		end
-	elseif stateField == 'Crafting Mode' or stateField == 'Crafting Quality' then
+	elseif stateField == 'Crafting Mode' or stateField == 'Crafting Quality' or stateField == 'SubCraft' then
 		lock_crafting_gear()
 	end
 

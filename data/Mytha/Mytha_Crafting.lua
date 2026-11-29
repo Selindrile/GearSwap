@@ -21,6 +21,16 @@ sets.crafting.Clothcraft = {neck="Weaver's Torque",sub="Plaiter's Escutcheon",bo
 sets.crafting.Clothcraft.NQ = {ring1="Tailor's Ring"}
 sets.crafting.Woodworking = {neck="Carver's Torque",sub="Joiner's Escutcheon",body="Carpenter's Smock"}
 sets.crafting.Woodworking.NQ = {ring1="Carpenter's Ring"}
+
+sets.crafting.subcraft.Alchemy = {neck="Alchemst. Torque"}
+sets.crafting.subcraft.Leathercraft = {neck="Tanner's Torque"}
+sets.crafting.subcraft.Smithing = {neck="Smithy's Torque"}
+sets.crafting.subcraft.Bonecraft = {neck="Boneworker's Torque"}
+sets.crafting.subcraft.Cooking = {neck="Culin. Torque"}
+sets.crafting.subcraft.Goldsmithing = {neck="Goldsm. Torque"}
+sets.crafting.subcraft.Clothcraft = {neck="Weaver's Torque"}
+sets.crafting.subcraft.Woodworking = {neck="Carver's Torque"}
+
 sets.crafting.Synergy = {}
 sets.crafting.Gathering = {}
 sets.crafting.Fishing = {range="Ebisu Fishing Rod",neck="Fisher's Torque",body="Fisherman's Smock",hands="Fsh. Gloves",ring1="Noddy Ring",ring2=="Puffin Ring",waist="Fisher's Rope",legs="Fisherman's Hose",feet="Waders"}

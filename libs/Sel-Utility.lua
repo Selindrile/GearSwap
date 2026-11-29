@@ -372,12 +372,12 @@ function set_elemental_obi_cape_ring(spell, spellMap) -- Thank you Lili <3
 		end
 	end
 
-	local distance = spell.target.distance - spell.target.model_size
 	local orpheus_intensity = 0
 	local day_potency = (spell.element == world.day_element and 10) or (spell.element == data.elements.weak_to[world.day_element] and -10) or 0
 	local weather_potency = (spell.element == world.weather_element and data.weather_bonus_potency[world.weather_intensity]) or (data.elements.weak_to[world.weather_element] and (data.weather_bonus_potency[world.weather_intensity] * -1)) or 0
 
 	if item_equippable("Orpheus's Sash") then
+		local distance = spell.target.distance - spell.target.model_size
 		orpheus_intensity = (16 - math.min(math.max(distance,1),15))
 		orpheus_intensity = orpheus_intensity * (1 + ( day_potency * 1/5 + weather_potency * 1/3 ) /100)
 	end
@@ -684,6 +684,11 @@ function lock_crafting_gear()
 			end
 			if sets.crafting[state.CraftingMode.value] then
 				craftingSet = set_combine(craftingSet,sets.crafting[state.CraftingMode.value])
+			
+				if sets.crafting.subcraft and sets.crafting.subcraft[state.SubCraft.value] then
+					craftingSet = set_combine(craftingSet,sets.crafting.subcraft[state.SubCraft.value])
+				end
+				
 				if sets.crafting[state.CraftingMode.value][state.CraftQuality.value] then
 					craftingSet = set_combine(craftingSet,sets.crafting[state.CraftingMode.value][state.CraftQuality.value])
 				end

@@ -223,6 +223,8 @@ function update_job_states()
 		stateBox:append(string.format("%sCrafting Mode: "..state.CraftingMode.value.."%s", display.colors.Yellow, display.colors.OffWhite))
 		stateBox:append(spc)
 		stateBox:append(string.format("%sCrafting Quality: "..state.CraftQuality.value.."%s", display.colors.Yellow, display.colors.OffWhite))
+		stateBox:append(spc)
+		stateBox:append(string.format("%sSubcraft: "..state.Subcraft.value.."%s", display.colors.Yellow, display.colors.OffWhite))
 		return
 	end
 
