@@ -2035,16 +2035,9 @@ function get_weaponskill_set(equipSet, spell, spellMap)
 		end
 	end
 
-	local custom_wsmode
-
 	-- Allow the job file to specify a preferred weaponskill mode
 	if get_custom_wsmode then
-		custom_wsmode = get_custom_wsmode(spell, spellMap, ws_mode)
-	end
-
-	-- If the job file returned a weaponskill mode, use that.
-	if custom_wsmode then
-		ws_mode = custom_wsmode
+		ws_mode = get_custom_wsmode(spell, spellMap, ws_mode) or ws_mode
 	end
 
 	if equipSet[ws_mode] then
