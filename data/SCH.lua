@@ -200,10 +200,12 @@ function job_post_midcast(spell, spellMap, eventArgs)
 			elseif (state.Buff['Dark Arts'] or state.Buff['Addendum: Black']) and sets.buff['Dark Arts'] then
 				equip(sets.buff['Dark Arts'])
 			end
-		elseif default_spell_map == 'ElementalEnfeeble' and (state.Buff['Dark Arts']  or state.Buff['Addendum: Black']) and sets.buff['Dark Arts'] then
-			equip(sets.buff['Dark Arts'])
-		elseif spell.skill == 'Elemental Magic' and spell.english ~= 'Impact' then
-			if state.CastingMode.value ~= 'Proc' then
+		elseif spell.skill == 'Elemental Magic' then
+			if default_spell_map == 'ElementalEnfeeble' then
+				if (state.Buff['Dark Arts'] or state.Buff['Addendum: Black']) and sets.buff['Dark Arts'] then
+					equip(sets.buff['Dark Arts'])
+				end
+			elseif state.CastingMode.value ~= 'Proc' and spell.english ~= 'Impact' then
 				if state.Buff.Klimaform and spell.element == world.weather_element and sets.buff['Klimaform'] then
 					equip(sets.buff['Klimaform'])
 				end
