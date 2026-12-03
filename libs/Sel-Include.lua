@@ -823,9 +823,6 @@ function handle_actions(spell, action)
 	equip(internal_disable)
 	
 	if action == 'precast' or action == 'midcast' then
-		if (spell.english == 'Holy Water' or spell.english == 'Hallowed Water') and sets[action].Item[spell.name] then
-			equip(sets[action].Item[spell.name])
-		end
 		check_rare_ammo(spell, spellMap, eventArgs)
 	end
 end
@@ -1007,6 +1004,11 @@ function default_precast(spell, spellMap, eventArgs)
 	local delay = 0
 	if spell.action_type == 'Magic' then
 		delay = (spell.cast_time/4) + 3
+		if internal_disable['Doom'] then
+			if spell.english == 'Cursna' and sets.midcast.Cursna then
+				internal_enable_set("Doom")
+			end
+		end
 	elseif spell.type == 'WeaponSkill' then
 		delay = 2.75
 	elseif spell.action_type == 'Ability' then
@@ -1017,6 +1019,11 @@ function default_precast(spell, spellMap, eventArgs)
 		end
 	elseif spell.action_type == 'Item' then
 		delay = 1.55
+		if internal_disable['Doom'] then
+			if (spell.english == 'Holy Water' or spell.english == 'Hallowed Water') and sets.midcast.Item[spell.name] then
+				internal_enable_set("Doom")
+			end
+		end
 	elseif spell.action_type == 'Ranged Attack' then
 		delay = .9
 	end
@@ -1259,6 +1266,10 @@ function default_aftercast(spell, spellMap, eventArgs)
 		delay = 1.5 - latency
 	elseif spell.action_type == 'Ranged Attack' then
 		delay = .85 - latency
+	end
+	
+	if buffactive.doom then
+		internal_disable_set(sets.buff.Doom, "Doom")
 	end
 	
 	add_next_cast_delay(delay)
