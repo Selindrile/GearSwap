@@ -274,6 +274,7 @@ function init_include()
 	elemental_magic_proc_target_id = ''
 	cached_weapon = ''
 	check_internal_weapons = false
+	internal_disable = {}
 	fixed_pos = ''
 	custom_runes = {}
 	can_dual_wield = ''
