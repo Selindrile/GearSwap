@@ -2723,7 +2723,7 @@ end
 
 function set_to_item(set)
 	for k, v in pairs(sets[set]) do
-		if v ~= empty then
+		if v ~= 'empty' then
 			return v
 		end
 	end
